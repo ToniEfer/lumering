@@ -73,7 +73,7 @@ html,body{margin:0;height:100%;background:#33aaf6;overscroll-behavior:none;-webk
 <script>
 // ===== KONFIG =====
 const W=14,H=18,R1=1.34,R2=2.24,CH=1.0,A=2*Math.PI/W;
-const VER='0.13.0';let CFG={x:26,inv:false,gh:true,snd:true,vib:true,off:[],hq:true,style:'ilu'};try{Object.assign(CFG,JSON.parse(localStorage.getItem('tuba_cfg')||'{}'))}catch(e){}
+const VER='0.13.1';let CFG={x:26,inv:false,gh:true,snd:true,vib:true,off:[],hq:true,style:'ilu'};try{Object.assign(CFG,JSON.parse(localStorage.getItem('tuba_cfg')||'{}'))}catch(e){}
 let STEP_X=CFG.x;const STEP_Y=26,LOCK=.5,MAX_RESETS=15;
 const KICKS=[[0,0],[1,0],[-1,0],[2,0],[-2,0],[0,1],[1,1],[-1,1]];
 // kształty: [kolumna, rząd] względem pivota; o:true = bez obrotu
@@ -132,7 +132,7 @@ const DG=(()=>{const rr=R1-.06,h=CH*.9,c=.32,p=[new THREE.Vector2(0,-h/2)];
 const OFFC=SHM.color.clone(),CREAM=lin('#d9c49a'),diskK=Array(H).fill(1);
 const diskM=[...Array(H)].map((_,r)=>{const m=new THREE.Mesh(DG,new THREE.MeshPhysicalMaterial({color:0,emissive:lin('#ffd9a0'),emissiveIntensity:.45,roughness:.75,clearcoat:.08,clearcoatRoughness:.6,envMapIntensity:.18}));m.position.y=r*CH+CH/2;tube.add(m);return m});
 const topR=new THREE.Mesh(new THREE.TorusGeometry(R2+1.3,.07,10,96),new THREE.MeshStandardMaterial({color:lin('#efe7d4'),emissive:lin('#efe7d4'),emissiveIntensity:.15,roughness:.5}));
-topR.rotation.x=Math.PI/2;topR.position.y=H*CH-CH*1.5;tube.add(topR);
+topR.rotation.x=Math.PI/2;topR.position.y=H*CH;tube.add(topR);
 const cap=new THREE.Mesh(new THREE.CylinderGeometry(R1*.62,R1*.62,CH*.7,48),new THREE.MeshStandardMaterial({color:lin('#1b1d1f'),roughness:.5,envMapIntensity:.3}));cap.position.y=H*CH+CH*.3;tube.add(cap);
 // lustra: odbicia wieży (klony synchronizowane co klatkę) za półprzezroczystą taflą
 const ic=new THREE.Mesh(new THREE.CylinderGeometry(R1-.42,R1-.42,H*CH,48),new THREE.MeshStandardMaterial({color:lin('#0f2219'),roughness:.95,envMapIntensity:.1}));ic.position.y=H*CH/2;tube.add(ic);
